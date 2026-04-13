@@ -1,0 +1,14 @@
+﻿namespace MyCrudOp.Moelds;
+
+
+public class Mobile{
+
+public int id {get; set;}
+
+public string brand {get; set;}
+
+public string model {get ; set;}
+
+public int price {get; set;}
+
+}
