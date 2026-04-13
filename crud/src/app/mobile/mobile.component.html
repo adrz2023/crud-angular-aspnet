@@ -1,0 +1,33 @@
+<div class="container">
+  <h2>Mobile Management</h2>
+
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <form [formGroup]="mobileForm" (ngSubmit)="onSubmit()" class="form">
+    <h3>{{ isEditing ? 'Edit Mobile' : 'Add Mobile' }}</h3>
+    <div>
+      <label for="brand">Brand:</label>
+      <input id="brand" type="text" formControlName="brand" required>
+    </div>
+    <div>
+      <label for="model">Model:</label>
+      <input id="model" type="text" formControlName="model" required>
+    </div>
+    <div>
+      <label for="price">Price:</label>
+      <input id="price" type="number" formControlName="price" required min="0">
+    </div>
+    <button type="submit" [disabled]="!mobileForm.valid">{{ isEditing ? 'Update' : 'Add' }}</button>
+    <button type="button" *ngIf="isEditing" (click)="resetForm()">Cancel</button>
+  </form>
+
+  <h3>Mobile List</h3>
+  <div *ngIf="loading">Loading...</div>
+  <ul *ngIf="!loading">
+    <li *ngFor="let mobile of mobiles">
+      <span>{{ mobile.brand }} {{ mobile.model }} - ${{ mobile.price }}</span>
+      <button (click)="editMobile(mobile)">Edit</button>
+      <button (click)="deleteMobile(mobile.id)">Delete</button>
+    </li>
+  </ul>
+</div>
